@@ -1,0 +1,13 @@
+table {
+    text-align: center;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: large;
+    font-weight: bolder;
+    th, td, tr {
+        text-align: center;
+        border: 1px solid black;
+        padding: 8px;
+        width: 150px;
+    }
+}

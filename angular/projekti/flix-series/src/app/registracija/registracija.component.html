@@ -1,0 +1,27 @@
+<div id="divGreske" *ngIf="prikazGreski" [innerHTML]="greske"></div>
+<div class="login_center">
+    <form>
+        <h3>Registracija korisnika</h3>
+        <input [(ngModel)]="ime" type="text" id="ime" name="ime" placeholder="Ime..."><br><br>
+        <input [(ngModel)]="prezime" type="text" id="prezime" name="prezime" placeholder="Prezime..."><br><br>
+        <label for="user_type">Odaberi ulogu korisnika:</label>
+        <select name="tip" id="tip" [(ngModel)]="tipKorisnika">
+            <option value="2">Korisnik</option>
+            <option value="1">Admin</option>
+        </select><br><br>
+        <input [(ngModel)]="korime" type="text" id="korime" name="korime" placeholder="Korisničko ime..."><br><br>
+        <input [(ngModel)]="lozinka" type="password" id="lozinka" name="lozinka" placeholder="Lozinka..."><br><br>
+        <input [(ngModel)]="email" type="text" id="email" name="email" placeholder="E-mail..."><br><br>
+        <label for="postal">Poštanski broj: </label>
+        <input [(ngModel)]="postal" type="text" id="postal" name="postal" placeholder="Poštanski broj..."><br><br>
+        <input [(ngModel)]="adresa" type="text" id="adresa" name="adresa" placeholder="Adresa..."><br><br>
+        <label for="rod">Odaberi rod:</label>
+        <select name="rod" id="rod" [(ngModel)]="rod">
+            <option value="F">Žensko</option>
+            <option value="M">Muško</option>
+        </select><br><br>
+        <div class="button_div_right_side">
+            <button type="submit" id="btn_registracija" (click)="dodajKorisnika()">Registracija</button>
+        </div>
+    </form>
+</div>

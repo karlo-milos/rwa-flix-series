@@ -1,0 +1,40 @@
+<header>
+  <a><img src="../assets/dokumenti/slike/icon.png" alt="Logo" class="logo slikaLijevo"></a>
+  <h1>Flix Series</h1>
+</header>
+<nav>
+  <div class="lijevo-nav">
+    <a (click)="postaviPutanju('/')" *ngIf="prijavljen">Početna</a>
+    <a (click)="postaviPutanju('favoriti')" *ngIf="prijavljen">Favoriti</a>
+    <a (click)="postaviPutanju('korisnici')" *ngIf="prijavljen && uloga==1 && !githubKorisnik">Korisnici</a>
+    <a (click)="putanja='dnevnik'" *ngIf="prijavljen && uloga==1 && !githubKorisnik">Dnevnik</a>
+    <a (click)="putanja='registracija'" *ngIf="prijavljen && uloga==1 && !githubKorisnik">Registracija</a>
+    <a (click)="putanja='dokumentacija'" *ngIf="prijavljen">Dokumentacija</a>
+  </div>
+  <div class="desno-nav">
+    <a (click)="putanja='profil'" *ngIf="prijavljen && !githubKorisnik">Moj profil</a>
+    <a (click)="postaviPutanju('prijava')" *ngIf="!prijavljen">Prijava</a>
+    <a (click)="odjaviSe()" *ngIf="prijavljen">Odjava</a>
+  </div>
+</nav>
+<div class="kontejner">
+  <main>
+    <app-prijava (korisnikPrijavljenGithub)="PrijaviKorisnikaGithub($event)"
+      (korisnikPrijavljen)="PrijaviKorisnika($event)" *ngIf="putanja=='prijava'"></app-prijava>
+
+    <app-popis-serija *ngIf="putanja=='/'"
+      (serijaOutput)="prikaziDetaljeSerije('detaljiSerija',$event)"></app-popis-serija>
+    <app-detalji-serije *ngIf="putanja=='detaljiSerija'" [odabranaSerija]="serija"
+      (putanjaOutput)="postaviPutanju($event)"></app-detalji-serije>
+
+    <app-favoriti *ngIf="putanja=='favoriti'" (favoritOutput)="prikaziDetaljeFavorita('favorit',$event)"></app-favoriti>
+    <app-favorit *ngIf="putanja=='favorit'" [odabraniFavorit]="favorit"></app-favorit>
+
+    <app-korisnici *ngIf="putanja=='korisnici'"></app-korisnici>
+    <app-registracija *ngIf="putanja=='registracija'" (putanjaOutput)="postaviPutanju($event)"></app-registracija>
+    <app-profil *ngIf="putanja=='profil'" (putanjaOutput)="postaviPutanju($event)"></app-profil>
+    <app-dnevnik *ngIf="putanja=='dnevnik'"></app-dnevnik>
+    <app-dokumentacija *ngIf="putanja=='dokumentacija'"></app-dokumentacija>
+  </main>
+  <app-podnozje></app-podnozje>
+</div>

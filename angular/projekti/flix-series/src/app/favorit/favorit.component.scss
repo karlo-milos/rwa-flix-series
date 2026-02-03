@@ -1,0 +1,21 @@
+@import "../detalji-serije/detalji-serije.component.scss";
+
+table {
+    text-align: center;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: x-large;
+    font-weight: bolder;
+    th, td, tr {
+        text-align: center;
+        border: 1px solid black;
+        padding: 8px;
+        width: 150px;
+    }
+    .tablica_opis{
+        width: 40%;
+    }
+    .tablica_slika{
+        width: 10%;
+    }
+}

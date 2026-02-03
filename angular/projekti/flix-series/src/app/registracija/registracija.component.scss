@@ -1,0 +1,39 @@
+select {
+    padding: 10px;
+    border: 1px solid #f4dcff ;
+    border-radius: 5px;
+    font-size: 16px;
+    background-color: #f4dcff;
+    cursor:pointer;
+  }
+  select > option{
+    background-color: #B000FF;
+  }
+  
+  input[type=text]:focus, input[type=password]:focus{
+    background-color: #f4dcff;
+    outline:0px;
+  }
+  
+  .login_center form{
+    background-color:#ffffff;
+    margin-left:33%;
+    margin-right: 33%;
+    padding: 40px 5px;
+    padding-top:20px;
+    padding-bottom: 20px;
+    text-align: left;
+    border: 3px solid #F2AB39;
+
+  }
+  .login_center input[type=text], input[type=password] {
+    width: 99%;
+    padding:5px 1px;
+  }
+  #divGreske{
+    text-align: center;
+    color: red;
+  }
+  .button_div_right_side{
+    text-align: right;
+  }

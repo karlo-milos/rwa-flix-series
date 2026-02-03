@@ -1,0 +1,33 @@
+Sortiraj prema metodi: <input type="checkbox" id="sort" [(ngModel)]="cbStatus" (click)="promjenaStanjaCheckboxa()">
+<div id="dnevnik">
+    <table *ngIf="zapisi.length > 0">
+        <thead>
+            <tr>
+                <th>Datum</th>
+                <th>Vrijeme</th>
+                <th>Zahtjev</th>
+                <th>Resurs</th>
+                <th>Tijelo</th>
+                <th>Korime</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let zapis of zapisi">
+                <td>{{ zapis.datum }}</td>
+                <td>{{ zapis.vrijeme }}</td>
+                <td>{{ zapis.zahtjev }}</td>
+                <td>{{ zapis.resurs }}</td>
+                <td>{{ zapis.tijelo }}</td>
+                <td>{{ zapis.korime }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div class="centar" id="stranicenje" *ngIf="zapisi.length > 0">
+    <button *ngIf="stranica > 1" type="button" (click)="promijeniStranicu(1)">1</button>
+    <button *ngIf="stranica > 2" type="button" (click)="promijeniStranicu(stranica-1)">{{ stranica - 1 }}</button>
+    <button type="button" class="trenutniGumb">{{ stranica }}</button>
+    <button *ngIf="stranica < ukupno! - 1" type="button" (click)="promijeniStranicu(stranica + 1)">{{ stranica + 1
+        }}</button>
+    <button *ngIf="stranica < ukupno!" type="button" (click)="promijeniStranicu(ukupno!)">{{ ukupno }}</button>
+</div>

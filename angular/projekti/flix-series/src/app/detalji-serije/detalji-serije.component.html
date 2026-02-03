@@ -1,0 +1,11 @@
+<div *ngIf="odabranaSerija">
+    <img [src]="posterPath" alt="Poster">
+    <h1>{{ imeSerije }}</h1>
+    <h4>Opis: {{ opisSerije }}</h4>
+    <h4>Broj sezona: {{ brojSezona }}</h4>
+    <h4>Broj epizoda: {{ brojEpizoda }}</h4>
+    <h4>Popularnost: {{ popularnost }}</h4>
+    <h4>Homepage: <a [href]="homepage" target="_blank">{{homepage}}</a></h4>
+    <button type="submit" *ngIf="korisnikPrijavljen || korisnikPrijavljenGithub" (click)="dodajUBazu()">Dodaj u
+        favorite</button>
+</div>

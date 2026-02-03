@@ -1,0 +1,37 @@
+<div *ngIf="odabraniFavorit">
+    <img [src]="odabraniFavorit.slika" alt="Poster">
+    <h1>{{ odabraniFavorit.naziv }}</h1>
+    <h4>Opis: {{ odabraniFavorit.opis }}</h4>
+    <h4>Broj sezona: {{ odabraniFavorit.broj_sezona }}</h4>
+    <h4>Broj epizoda: {{ odabraniFavorit.ukupan_broj_epizoda }}</h4>
+    <h4>Popularnost: {{ odabraniFavorit.popularnost }}</h4>
+    <h4>Homepage: <a [href]="odabraniFavorit.homepage" target="_blank">
+            {{odabraniFavorit.homepage}}</a></h4>
+</div>
+<div *ngIf="odabraniFavorit?.sezone">
+    <table>
+        <thead>
+            <tr>
+                <th>Naziv</th>
+                <th>Opis</th>
+                <th>Slika</th>
+                <th>Broj sezone</th>
+                <th>Broj epizoda</th>
+                <th>TMDB ID sezone</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Iteracija kroz sezone -->
+            <tr *ngFor="let sezona of odabraniFavorit?.sezone">
+                <td>{{ sezona.naziv }}</td>
+                <td class="tablica_opis">{{ sezona.opis }}</td>
+                <td class="tablica_slika">
+                    <img [src]="'https://image.tmdb.org/t/p/original' + sezona.slika" alt="Poster">
+                </td>
+                <td>{{ sezona.broj_sezone }}</td>
+                <td>{{ sezona.broj_epizoda }}</td>
+                <td>{{ sezona.tmdb_id }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

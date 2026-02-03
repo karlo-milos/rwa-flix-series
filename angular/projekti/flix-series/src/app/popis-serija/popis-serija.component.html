@@ -1,0 +1,21 @@
+<div id="upisTeksta">
+    <input [(ngModel)]="filter" (keyup)="pretrazi()" type="text" id="filter" placeholder="Upišite ime serije...">
+
+    <table *ngIf="serije.length > 0">
+        <thead>
+            <tr>
+                <th>Naziv serije</th>
+                <th>Opis serije</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let serija of serije">
+                <td>{{ serija.name }}</td>
+                <td>{{ serija.overview }}</td>
+                <td><button type="submit" (click)="emitDetaljeSerije(serija)">Detalji</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>

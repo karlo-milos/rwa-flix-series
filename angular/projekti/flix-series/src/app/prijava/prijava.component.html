@@ -1,0 +1,53 @@
+<div id="divGreske" *ngIf="prikazGreski" [innerHTML]="greske"></div>
+<div id="tajniKod" *ngIf="potrebanTotp">
+    <p>Vaš kod:</p>
+    <input type="text" [(ngModel)]="uneseniTotpKljuc"><br><br>
+    <button type="submit" (click)="TOTPPrijava()">Prijavi se</button>
+</div>
+<div class="login_center">
+    <form>
+        <h3>Prijava u aplikaciju</h3>
+        <label for="korime">Korisničko ime:</label><br>
+        <input [(ngModel)]="korime" type="text" id="korime" name="korime"><br><br>
+        <label for="lozinka">Lozinka:</label><br>
+        <input [(ngModel)]="lozinka" type="password" id="lozinka" name="lozinka"><br><br>
+        <div class="button_div_right_side">
+            <button (click)="prijavaGithub()" type="submit" id="btn_github">
+                <img src="../../assets/dokumenti/slike/github.png" alt="GitHub logo" class="github-logo">
+                <span class="github-text">Github prijava</span>
+            </button>
+            <button (click)="prijava()" type="submit" id="btn_prijava">Prijavi se</button>
+        </div>
+    </form>
+</div>
+<br><br><br>
+<table>
+    <caption>Tablica - Inicijalni podaci o korisnicima</caption>
+    <thead>
+        <tr>
+            <td>Korisničko ime</td>
+            <td>Lozinka</td>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>admin</td>
+            <td>rwa</td>
+        </tr>
+        <tr>
+            <td>obican</td>
+            <td>rwa</td>
+        </tr>
+        <tr>
+            <td>admin2</td>
+            <td>123</td>
+        </tr>
+        <tr>
+            <td>korisnik</td>
+            <td>321</td>
+        </tr>
+    </tbody>
+</table> <br>
+<div class="link">
+    <a href="http://localhost:65300/dokumentacija">Odlazak na dokumentaciju</a><br><br>
+</div>

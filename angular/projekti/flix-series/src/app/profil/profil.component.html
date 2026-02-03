@@ -1,0 +1,44 @@
+<div id="divGreske" *ngIf="prikazGreski" [innerHTML]="greske"></div>
+<div id="tajniKod" *ngIf="korisnik.vidljivost_tajnog_kljuca && chbDvofaktorskaAutentifikacija">
+    Prikaži tajni ključ u obliku teksta: <input type="checkbox" (click)="promjenaIzgledaTajnogKljuca()"><br>
+    <p [innerHTML]="tajniKodText" *ngIf="textTajniKljuc"></p><br><br>
+    <img [src]="urlQR" *ngIf="!textTajniKljuc" /> <br>
+    <p>Algoritam: SHA-512</p>
+    <p>Znamenke: 6</p>
+    <p>Trajanje: 60 sekundi</p>
+    <button type="submit" (click)="dodajKod()">Spremi</button>
+</div>
+
+
+<div class="login_center">
+    <form>
+        <h3>Moj račun</h3>
+        <label for="ime">Ime</label>
+        <input [(ngModel)]="korisnik.ime" type="text" id="ime" name="ime"> <br><br>
+        <label for="prezime">Prezime</label>
+        <input [(ngModel)]="korisnik.prezime" type="text" id="prezime" name="prezime"><br><br>
+        <label for="korime">Korisničko ime</label>
+        <input [value]="korisnik.korime" type="text" readonly id="korime" name="korime"
+            class="zabranjenoAzuriranje"><br><br>
+        <label for="lozinka">Lozinka</label>
+        <input [(ngModel)]="lozinka" type="password" id="lozinka" name="lozinka"><br><br>
+        <label for="email">E-mail</label>
+        <input [value]="korisnik.email" type="text" readonly id="email" name="email"
+            class="zabranjenoAzuriranje"><br><br>
+        <label for="postal">Poštanski broj: </label>
+        <input [(ngModel)]="korisnik.postanski_broj" type="text" id="postal" name="postal"><br><br>
+        <label for="adresa">Adresa</label>
+        <input [(ngModel)]="korisnik.adresa" type="text" id="adresa" name="adresa"><br><br>
+        <label for="rod">Odaberi rod:</label>
+        <select name="rod" id="rod" [(ngModel)]="korisnik.rod">
+            <option value="F">Žensko</option>
+            <option value="M">Muško</option>
+        </select><br><br>
+        Dvofaktorska autentifikacija: <input [checked]="chbDvofaktorskaAutentifikacija"
+            [(ngModel)]="chbDvofaktorskaAutentifikacija" type="checkbox" (click)="pritisniAutentifikaciju()">
+        <div class="button_div_right_side flexDvaGumba">
+            <button type="button" class="odustaniGumb" id="btn_odustani" (click)="odustani()">Odustani</button>
+            <button type="submit" id="update" (click)="azuriraj()">Ažuriraj</button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,25 @@
+table {
+    table-layout:fixed;
+    width:100%;
+    background-color: blanchedalmond;
+    td{
+        overflow: hidden;
+    }
+}
+
+.kontejner_paginacija{
+    text-align: center;
+    display: inline-block;
+}
+
+button{
+    width:5rem;
+}
+
+.trenutniGumb{
+    background-color: #563C16;
+}
+
+.centar{
+    text-align: center;
+}

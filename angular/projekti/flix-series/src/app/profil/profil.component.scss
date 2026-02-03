@@ -1,0 +1,21 @@
+@import "../registracija/registracija.component.scss";
+
+.zabranjenoAzuriranje{
+    background-color:#F2AB39;
+  }
+  
+  #divGreske{
+    text-align: center;
+    color: red;
+  }
+
+  #tajniKod {
+    background-color: red;
+    text-align: center;
+    z-index: 999;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    padding: 10px 30px;
+  }

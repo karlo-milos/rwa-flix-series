@@ -1,0 +1,68 @@
+@import "../dokumentacija/dokumentacija.component.scss";
+
+.button_div_right_side{
+    text-align: right;
+}
+
+input[type=text]:focus, input[type=password]:focus{
+    background-color: #f4dcff;
+    outline:0px;
+}
+
+.login_center{
+    background-color:#ffffff;
+    margin-left:33%;
+    margin-right: 33%;
+    padding: 40px 5px;
+    padding-top:20px;
+    padding-bottom: 20px;
+    text-align: left;
+    border: 3px solid #F2AB39;
+
+    input[type=text], input[type=password] {
+        width: 99%;
+        padding:5px 1px;
+    }
+}
+
+#divGreske{
+    text-align: center;
+    color: red;
+}
+
+#tajniKod {
+    background-color:thistle;
+    text-align: center;
+    z-index: 999;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    padding: 10px 30px;
+    border: 3px solid black;
+}
+
+#btn_github {
+  background-color: cornsilk;
+  color: #000000;
+  border: 2.5px solid black;
+  padding-top: 8px;
+  padding-bottom: 12px;
+  img.github-logo {
+    width: 20px;
+    height: auto;
+    margin-right: 5px;
+  }
+
+  span.github-text {
+    display: inline-block;
+  }
+}
+  
+.link{
+  text-align: center;
+  a{
+    font-size: large;
+    font-weight: bold;
+  }
+}

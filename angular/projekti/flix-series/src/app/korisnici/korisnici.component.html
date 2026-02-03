@@ -1,0 +1,33 @@
+<table *ngIf="korisnici.length > 0">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Ime</th>
+            <th>Prezime</th>
+            <th>Tip korisnika</th>
+            <th>Adresa</th>
+            <th>Korisničko ime</th>
+            <th>Lozinka</th>
+            <th>E-mail</th>
+            <th>Poštanski broj</th>
+            <th>Rod</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let korisnik of korisnici">
+            <td>{{korisnik.id}}</td>
+            <td>{{korisnik.ime}}</td>
+            <td>{{korisnik.prezime}}</td>
+            <td>{{korisnik.tipovi_korisnika_id}}</td>
+            <td>{{korisnik.adresa}}</td>
+            <td>{{korisnik.korime}}</td>
+            <td>{{korisnik.lozinka}}</td>
+            <td>{{korisnik.email}}</td>
+            <td>{{korisnik.postanski_broj}}</td>
+            <td>{{korisnik.rod}}</td>
+            <td><button type="submit" (click)="izbrisiKorisnika(korisnik)">
+                    Izbriši {{korisnik.korime}}</button></td>
+        </tr>
+    </tbody>
+</table>

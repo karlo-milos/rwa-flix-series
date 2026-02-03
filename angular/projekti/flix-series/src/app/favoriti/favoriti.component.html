@@ -1,0 +1,16 @@
+<table *ngIf="favoriti.length > 0">
+    <thead>
+        <tr>
+            <th>Naziv serije</th>
+            <th>Opis serije</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let favorit of favoriti">
+            <td>{{ favorit.naziv }}</td>
+            <td>{{ favorit.opis }}</td>
+            <td><button type="submit" (click)="emitDetaljeFavorita(favorit)">Detalji</button></td>
+        </tr>
+    </tbody>
+</table>
